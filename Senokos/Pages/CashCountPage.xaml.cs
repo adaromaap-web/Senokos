@@ -1,4 +1,5 @@
 ﻿using Senokos.Models;
+using Senokos.Services;
 
 namespace Senokos.Pages;
 
@@ -99,9 +100,34 @@ public partial class CashCountPage : ContentPage
             new CashTypePage(_calculation);
     }
 
-    private void SaveButton_Clicked(object sender, EventArgs e)
+    private async void SaveButton_Clicked(object sender, EventArgs e)
     {
+        bool confirmed = await DisplayAlert(
+            "Сохранить расчёт",
+            "Вы уверены, что закончили расчёт всех номиналов?",
+            "Да",
+            "Нет");
+
+        if (!confirmed)
+            return;
+
+        var savedCalculation = new SavedCalculation
+        {
+            Name = _calculation.Name,
+            CreatedAt = DateTime.Now,
+            Bills = new Dictionary<int, int>(_calculation.Bills)
+        };
+
+        var storage = new CalculationStorage();
+
+        await storage.SaveAsync(savedCalculation);
+
+        await DisplayAlert(
+            "Сохранено",
+            $"Расчёт «{_calculation.Name}» сохранён.",
+            "OK");
+
         Application.Current!.Windows[0].Page =
-            new CashTypePage(_calculation);
+            new MainPage();
     }
 }

@@ -104,7 +104,7 @@
         <!-- Сохранить -->
         <Button
             Grid.Row="2"
-            Text="Сохранить"
+            Text="Сохранить расчёт"
             HeightRequest="60"
             Margin="30,10,30,25"
             FontSize="20"

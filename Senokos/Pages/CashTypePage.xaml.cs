@@ -28,9 +28,8 @@ public partial class CashTypePage : ContentPage
     private void BackButton_Clicked(object sender, EventArgs e)
     {
         Application.Current!.Windows[0].Page =
-            new CalculationTypePage();
+            new CalculationTypePage(_calculation);
     }
-
     private void Bill5_Tapped(object sender, TappedEventArgs e)
     {
         OpenBill(5, "rub_5.jpg");

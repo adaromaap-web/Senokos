@@ -2,6 +2,8 @@
 
 public class CashCalculation
 {
+    public string Name { get; set; } = string.Empty;
+
     public Dictionary<int, int> Bills { get; } = new();
 
     public long Total =>

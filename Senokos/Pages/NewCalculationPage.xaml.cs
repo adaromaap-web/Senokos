@@ -1,4 +1,5 @@
 ﻿using Senokos;
+using Senokos.Models;
 
 namespace Senokos.Pages;
 
@@ -30,7 +31,14 @@ public partial class NewCalculationPage : ContentPage
             return;
         }
 
+        string calculationName = CalculationNameEntry.Text.Trim();
+
+        CashCalculation calculation = new CashCalculation
+        {
+            Name = calculationName
+        };
+
         Application.Current!.Windows[0].Page =
-            new CalculationTypePage();
+            new CalculationTypePage(calculation);
     }
 }

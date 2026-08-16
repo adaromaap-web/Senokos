@@ -1,12 +1,17 @@
 ﻿using Senokos;
+using Senokos.Models;
 
 namespace Senokos.Pages;
 
 public partial class CalculationTypePage : ContentPage
 {
-    public CalculationTypePage()
+    private readonly CashCalculation _calculation;
+
+    public CalculationTypePage(CashCalculation calculation)
     {
         InitializeComponent();
+
+        _calculation = calculation;
     }
 
     private void BackButton_Clicked(object sender, EventArgs e)
@@ -18,7 +23,7 @@ public partial class CalculationTypePage : ContentPage
     private void BillsButton_Clicked(object sender, EventArgs e)
     {
         Application.Current!.Windows[0].Page =
-            new CashTypePage();
+            new CashTypePage(_calculation);
     }
 
     private async void CoinsButton_Clicked(object sender, EventArgs e)
