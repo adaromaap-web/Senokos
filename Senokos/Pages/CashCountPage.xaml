@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="Senokos.Pages.CashCountPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="60,*,Auto">
+
+        <!-- Верхняя морская панель -->
+        <Grid
+            Grid.Row="0"
+            BackgroundColor="{StaticResource Primary}">
+
+            <Button
+                Text="‹"
+                FontSize="40"
+                TextColor="White"
+                BackgroundColor="Transparent"
+                WidthRequest="55"
+                HeightRequest="55"
+                Padding="0"
+                HorizontalOptions="Start"
+                VerticalOptions="Center"
+                Clicked="BackButton_Clicked" />
+
+            <Label
+                Text="Количество"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+
+        </Grid>
+
+        <!-- Основное содержимое -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="30"
+            Spacing="22"
+            VerticalOptions="Center">
+
+            <Image
+                x:Name="BillImage"
+                HeightRequest="180"
+                Aspect="AspectFit" />
+
+            <Label
+                x:Name="DenominationLabel"
+                FontSize="30"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="Количество купюр"
+                FontSize="20"
+                HorizontalTextAlignment="Center" />
+
+            <!-- Управление количеством -->
+            <HorizontalStackLayout
+                HorizontalOptions="Center"
+                Spacing="15">
+
+                <Button
+                    Text="−"
+                    FontSize="30"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    Clicked="MinusButton_Clicked" />
+
+                <Entry
+                    x:Name="CountEntry"
+                    Text="0"
+                    FontSize="28"
+                    Keyboard="Numeric"
+                    WidthRequest="90"
+                    HeightRequest="60"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    MaxLength="9"
+                    TextChanged="CountEntry_TextChanged" />
+
+                <Button
+                    Text="+"
+                    FontSize="30"
+                    WidthRequest="60"
+                    HeightRequest="60"
+                    Clicked="PlusButton_Clicked" />
+
+            </HorizontalStackLayout>
+
+            <!-- Сумма -->
+            <Label
+                x:Name="TotalLabel"
+                Text="Сумма: 0 ₽"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+
+        <!-- Сохранить -->
+        <Button
+            Grid.Row="2"
+            Text="Сохранить"
+            HeightRequest="60"
+            Margin="30,10,30,25"
+            FontSize="20"
+            Clicked="SaveButton_Clicked" />
+
+    </Grid>
+
+</ContentPage>

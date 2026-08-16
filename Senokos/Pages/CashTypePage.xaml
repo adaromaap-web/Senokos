@@ -35,7 +35,7 @@
 
         </Grid>
 
-        <!-- Купюры -->
+        <!-- Список купюр -->
         <ScrollView Grid.Row="1">
 
             <VerticalStackLayout
@@ -53,6 +53,11 @@
                         Grid.Row="0"
                         Grid.Column="0"
                         Style="{StaticResource CashCardStyle}">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="Bill5_Tapped" />
+                        </Border.GestureRecognizers>
 
                         <VerticalStackLayout Spacing="8">
 
@@ -75,6 +80,11 @@
                         Grid.Column="1"
                         Style="{StaticResource CashCardStyle}">
 
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="Bill10_Tapped" />
+                        </Border.GestureRecognizers>
+
                         <VerticalStackLayout Spacing="8">
 
                             <Image
@@ -95,6 +105,11 @@
                         Grid.Row="1"
                         Grid.Column="0"
                         Style="{StaticResource CashCardStyle}">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="Bill50_Tapped" />
+                        </Border.GestureRecognizers>
 
                         <VerticalStackLayout Spacing="8">
 
@@ -117,6 +132,11 @@
                         Grid.Column="1"
                         Style="{StaticResource CashCardStyle}">
 
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="Bill100_Tapped" />
+                        </Border.GestureRecognizers>
+
                         <VerticalStackLayout Spacing="8">
 
                             <Image
@@ -137,6 +157,11 @@
                         Grid.Row="2"
                         Grid.Column="0"
                         Style="{StaticResource CashCardStyle}">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="Bill200_Tapped" />
+                        </Border.GestureRecognizers>
 
                         <VerticalStackLayout Spacing="8">
 
@@ -159,6 +184,11 @@
                         Grid.Column="1"
                         Style="{StaticResource CashCardStyle}">
 
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="Bill500_Tapped" />
+                        </Border.GestureRecognizers>
+
                         <VerticalStackLayout Spacing="8">
 
                             <Image
@@ -179,6 +209,11 @@
                         Grid.Row="3"
                         Grid.Column="0"
                         Style="{StaticResource CashCardStyle}">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="Bill1000_Tapped" />
+                        </Border.GestureRecognizers>
 
                         <VerticalStackLayout Spacing="8">
 
@@ -201,6 +236,11 @@
                         Grid.Column="1"
                         Style="{StaticResource CashCardStyle}">
 
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="Bill2000_Tapped" />
+                        </Border.GestureRecognizers>
+
                         <VerticalStackLayout Spacing="8">
 
                             <Image
@@ -222,6 +262,11 @@
                         Grid.Column="0"
                         Grid.ColumnSpan="2"
                         Style="{StaticResource CashCardStyle}">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="Bill5000_Tapped" />
+                        </Border.GestureRecognizers>
 
                         <VerticalStackLayout Spacing="8">
 
