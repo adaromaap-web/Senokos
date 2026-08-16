@@ -1,10 +1,28 @@
-﻿namespace Senokos.Pages;
+﻿using Senokos.Models;
+
+namespace Senokos.Pages;
 
 public partial class CashTypePage : ContentPage
 {
+    private readonly CashCalculation _calculation;
+
     public CashTypePage()
+        : this(new CashCalculation())
+    {
+    }
+
+    public CashTypePage(CashCalculation calculation)
     {
         InitializeComponent();
+
+        _calculation = calculation;
+
+        UpdateTotal();
+    }
+
+    private void UpdateTotal()
+    {
+        TotalLabel.Text = $"Общая сумма: {_calculation.Total:N0} ₽";
     }
 
     private void BackButton_Clicked(object sender, EventArgs e)
@@ -61,6 +79,9 @@ public partial class CashTypePage : ContentPage
     private void OpenBill(int denomination, string imageSource)
     {
         Application.Current!.Windows[0].Page =
-            new CashCountPage(denomination, imageSource);
+            new CashCountPage(
+                denomination,
+                imageSource,
+                _calculation);
     }
 }

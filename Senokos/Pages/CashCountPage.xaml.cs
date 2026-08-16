@@ -1,16 +1,25 @@
-﻿namespace Senokos.Pages;
+﻿using Senokos.Models;
+
+namespace Senokos.Pages;
 
 public partial class CashCountPage : ContentPage
 {
     private readonly int _denomination;
+    private readonly CashCalculation _calculation;
+
     private int _count;
 
-    public CashCountPage(int denomination, string imageSource)
+    public CashCountPage(
+        int denomination,
+        string imageSource,
+        CashCalculation calculation)
     {
         InitializeComponent();
 
         _denomination = denomination;
-        _count = 0;
+        _calculation = calculation;
+
+        _count = _calculation.GetCount(_denomination);
 
         BillImage.Source = imageSource;
         DenominationLabel.Text = $"{denomination:N0} ₽";
@@ -23,6 +32,7 @@ public partial class CashCountPage : ContentPage
         if (_count < 999999999)
         {
             _count++;
+            SaveCount();
             UpdateDisplay();
         }
     }
@@ -32,15 +42,17 @@ public partial class CashCountPage : ContentPage
         if (_count > 0)
         {
             _count--;
+            SaveCount();
             UpdateDisplay();
         }
     }
 
-    private void CountEntry_TextChanged(object sender, TextChangedEventArgs e)
+    private void CountEntry_TextChanged(
+        object sender,
+        TextChangedEventArgs e)
     {
         string text = e.NewTextValue ?? string.Empty;
 
-        // Оставляем только цифры
         string digitsOnly = new string(
             text.Where(char.IsDigit).ToArray());
 
@@ -59,7 +71,13 @@ public partial class CashCountPage : ContentPage
             _count = value;
         }
 
+        SaveCount();
         UpdateTotal();
+    }
+
+    private void SaveCount()
+    {
+        _calculation.SetCount(_denomination, _count);
     }
 
     private void UpdateDisplay()
@@ -78,12 +96,12 @@ public partial class CashCountPage : ContentPage
     private void BackButton_Clicked(object sender, EventArgs e)
     {
         Application.Current!.Windows[0].Page =
-            new CashTypePage();
+            new CashTypePage(_calculation);
     }
 
     private void SaveButton_Clicked(object sender, EventArgs e)
     {
         Application.Current!.Windows[0].Page =
-            new CashTypePage();
+            new CashTypePage(_calculation);
     }
 }

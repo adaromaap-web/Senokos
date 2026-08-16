@@ -42,6 +42,15 @@
                 Padding="20"
                 Spacing="20">
 
+                <!-- Общая сумма -->
+                <Label
+                    x:Name="TotalLabel"
+                    Text="Общая сумма: 0 ₽"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"
+                    Margin="0,0,0,5" />
+
                 <Grid
                     ColumnDefinitions="*,*"
                     RowDefinitions="Auto,Auto,Auto,Auto,Auto"
