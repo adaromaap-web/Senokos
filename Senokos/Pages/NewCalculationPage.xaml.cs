@@ -21,9 +21,6 @@ public partial class NewCalculationPage : ContentPage
             return;
         }
 
-        await DisplayAlert(
-            "Расчёт",
-            $"Название: {CalculationNameEntry.Text}",
-            "OK");
+        await Navigation.PushAsync(new CashTypePage());
     }
 }

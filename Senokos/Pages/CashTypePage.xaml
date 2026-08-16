@@ -1,0 +1,215 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="Senokos.Pages.CashTypePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Купюры">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="20">
+
+            <Grid
+                ColumnDefinitions="*,*"
+                RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                ColumnSpacing="14"
+                RowSpacing="14">
+
+                <!-- 5 ₽ -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Style="{StaticResource CashCardStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="rub_5.jpg"
+                            HeightRequest="85"
+                            Aspect="AspectFit" />
+
+                        <Label
+                            Text="5 ₽"
+                            Style="{StaticResource CashDenominationStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- 10 ₽ -->
+                <Border
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Style="{StaticResource CashCardStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="rub_10.jpg"
+                            HeightRequest="85"
+                            Aspect="AspectFit" />
+
+                        <Label
+                            Text="10 ₽"
+                            Style="{StaticResource CashDenominationStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- 50 ₽ -->
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Style="{StaticResource CashCardStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="rub_50.jpg"
+                            HeightRequest="85"
+                            Aspect="AspectFit" />
+
+                        <Label
+                            Text="50 ₽"
+                            Style="{StaticResource CashDenominationStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- 100 ₽ -->
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Style="{StaticResource CashCardStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="rub_100.jpg"
+                            HeightRequest="85"
+                            Aspect="AspectFit" />
+
+                        <Label
+                            Text="100 ₽"
+                            Style="{StaticResource CashDenominationStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- 200 ₽ -->
+                <Border
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Style="{StaticResource CashCardStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="rub_200.jpg"
+                            HeightRequest="85"
+                            Aspect="AspectFit" />
+
+                        <Label
+                            Text="200 ₽"
+                            Style="{StaticResource CashDenominationStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- 500 ₽ -->
+                <Border
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Style="{StaticResource CashCardStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="rub_500.jpg"
+                            HeightRequest="85"
+                            Aspect="AspectFit" />
+
+                        <Label
+                            Text="500 ₽"
+                            Style="{StaticResource CashDenominationStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- 1000 ₽ -->
+                <Border
+                    Grid.Row="3"
+                    Grid.Column="0"
+                    Style="{StaticResource CashCardStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="rub_1000.jpg"
+                            HeightRequest="85"
+                            Aspect="AspectFit" />
+
+                        <Label
+                            Text="1 000 ₽"
+                            Style="{StaticResource CashDenominationStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- 2000 ₽ -->
+                <Border
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Style="{StaticResource CashCardStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="rub_2000.jpg"
+                            HeightRequest="85"
+                            Aspect="AspectFit" />
+
+                        <Label
+                            Text="2 000 ₽"
+                            Style="{StaticResource CashDenominationStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- 5000 ₽ -->
+                <Border
+                    Grid.Row="4"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    Style="{StaticResource CashCardStyle}">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Image
+                            Source="rub_5000.jpg"
+                            HeightRequest="100"
+                            Aspect="AspectFit" />
+
+                        <Label
+                            Text="5 000 ₽"
+                            Style="{StaticResource CashDenominationStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

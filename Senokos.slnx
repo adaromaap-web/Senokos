@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="Senokos/Senokos.csproj" />
+  <Folder Name="/Элементы решения/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Project Path="Senokos/Senokos.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

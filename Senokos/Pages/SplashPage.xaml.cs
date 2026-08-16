@@ -6,13 +6,15 @@ public partial class SplashPage : ContentPage
     {
         InitializeComponent();
 
-        Loaded += SplashPage_Loaded;
+        _ = NavigateToMainPage();
     }
 
-    private async void SplashPage_Loaded(object? sender, EventArgs e)
+    private async Task NavigateToMainPage()
     {
-        await Task.Delay(1500);
+        await Task.Delay(2000);
 
         await Navigation.PushAsync(new MainPage());
+
+        Navigation.RemovePage(this);
     }
 }
