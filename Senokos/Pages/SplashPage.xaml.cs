@@ -13,8 +13,7 @@ public partial class SplashPage : ContentPage
     {
         await Task.Delay(2000);
 
-        await Navigation.PushAsync(new MainPage());
-
+        Navigation.InsertPageBefore(new MainPage(), this);
         Navigation.RemovePage(this);
     }
 }

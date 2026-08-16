@@ -1,4 +1,6 @@
-﻿namespace Senokos.Pages;
+﻿using Senokos;
+
+namespace Senokos.Pages;
 
 public partial class NewCalculationPage : ContentPage
 {
@@ -6,14 +8,21 @@ public partial class NewCalculationPage : ContentPage
     {
         InitializeComponent();
 
-        CalculationNameEntry.Text = DateTime.Now.ToString("dd.MM.yyyy HH:mm");
+        CalculationNameEntry.Text =
+            DateTime.Now.ToString("dd.MM.yyyy HH:mm");
     }
 
-    private async void ContinueButton_Clicked(object sender, EventArgs e)
+    private void BackButton_Clicked(object sender, EventArgs e)
+    {
+        Application.Current!.Windows[0].Page =
+            new MainPage();
+    }
+
+    private void ContinueButton_Clicked(object sender, EventArgs e)
     {
         if (string.IsNullOrWhiteSpace(CalculationNameEntry.Text))
         {
-            await DisplayAlert(
+            DisplayAlert(
                 "Ошибка",
                 "Введите название расчёта.",
                 "OK");
@@ -21,6 +30,7 @@ public partial class NewCalculationPage : ContentPage
             return;
         }
 
-        await Navigation.PushAsync(new CashTypePage());
+        Application.Current!.Windows[0].Page =
+            new CalculationTypePage();
     }
 }

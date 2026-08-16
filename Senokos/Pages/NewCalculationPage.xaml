@@ -3,30 +3,64 @@
 <ContentPage
     x:Class="Senokos.Pages.NewCalculationPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
-    
-    <VerticalStackLayout
-        Padding="30"
-        Spacing="20"
-        VerticalOptions="Center">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    NavigationPage.HasNavigationBar="False">
 
-        <Label
-            Text="Введите название расчёта"
-            FontSize="24"
-            FontAttributes="Bold"
-            HorizontalTextAlignment="Center" />
+    <Grid RowDefinitions="60,*">
 
-        <Entry
-            x:Name="CalculationNameEntry"
-            Placeholder="Название расчёта"
-            FontSize="18"
-            HorizontalOptions="Fill" />
+        <!-- Верхняя морская панель -->
+        <Grid
+            Grid.Row="0"
+            BackgroundColor="{StaticResource Primary}">
 
-        <Button
-            Text="Продолжить"
-            HeightRequest="55"
-            Clicked="ContinueButton_Clicked" />
+            <Button
+                Text="‹"
+                FontSize="40"
+                TextColor="White"
+                BackgroundColor="Transparent"
+                WidthRequest="55"
+                HeightRequest="55"
+                Padding="0"
+                HorizontalOptions="Start"
+                VerticalOptions="Center"
+                Clicked="BackButton_Clicked" />
 
-    </VerticalStackLayout>
+            <Label
+                Text="Новый расчёт"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+
+        </Grid>
+
+        <!-- Содержимое -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="30"
+            Spacing="20"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Введите название расчёта"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+
+            <Entry
+                x:Name="CalculationNameEntry"
+                Placeholder="Название расчёта"
+                FontSize="18"
+                HorizontalOptions="Fill" />
+
+            <Button
+                Text="Продолжить"
+                HeightRequest="55"
+                Clicked="ContinueButton_Clicked" />
+
+        </VerticalStackLayout>
+
+    </Grid>
 
 </ContentPage>

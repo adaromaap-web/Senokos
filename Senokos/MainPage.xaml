@@ -15,7 +15,7 @@
             Text="Новый расчёт"
             HeightRequest="60"
             HorizontalOptions="Fill"
-            Clicked="NewCalculation_Clicked" /> 
+            Clicked="NewCalculation_Clicked" />
 
         <Button
             Grid.Row="2"

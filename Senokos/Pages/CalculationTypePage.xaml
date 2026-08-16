@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="Senokos.Pages.CalculationTypePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="60,*">
+
+        <!-- Верхняя морская панель -->
+        <Grid
+            Grid.Row="0"
+            BackgroundColor="{StaticResource Primary}">
+
+            <Button
+                Text="‹"
+                FontSize="40"
+                TextColor="White"
+                BackgroundColor="Transparent"
+                WidthRequest="55"
+                HeightRequest="55"
+                Padding="0"
+                HorizontalOptions="Start"
+                VerticalOptions="Center"
+                Clicked="BackButton_Clicked" />
+
+            <Label
+                Text="Что считаем?"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+
+        </Grid>
+
+        <!-- Выбор типа -->
+        <VerticalStackLayout
+            Grid.Row="1"
+            Padding="30"
+            Spacing="20"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Что считаем?"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                Margin="0,0,0,20" />
+
+            <Button
+                Text="Купюры"
+                HeightRequest="65"
+                FontSize="20"
+                Clicked="BillsButton_Clicked" />
+
+            <Button
+                Text="Монеты"
+                HeightRequest="65"
+                FontSize="20"
+                Clicked="CoinsButton_Clicked" />
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

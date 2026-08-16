@@ -9,8 +9,9 @@ public partial class MainPage : ContentPage
         InitializeComponent();
     }
 
-    private async void NewCalculation_Clicked(object sender, EventArgs e)
+    private void NewCalculation_Clicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new NewCalculationPage());
+        Application.Current!.Windows[0].Page =
+            new NewCalculationPage();
     }
 }
